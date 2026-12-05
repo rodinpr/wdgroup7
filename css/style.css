@@ -1,1 +1,433 @@
+/* ========================================
+   01. Fonts
+======================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+/* ========================================
+   02. Color Variables
+======================================== */
+
+:root {
+  --green: #087f5b;
+  --dark: #073e32;
+  --muted: #64766e;
+  --line: #e0e7e3;
+}
+
+/* ========================================
+   03. Global Styles
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f9f8;
+  color: #182d25;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  line-height: 1.8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #3474b9;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+/* ========================================
+   04. Header & Navigation
+======================================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav {
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.brand strong {
+  font-size: 21px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: var(--green);
+  color: white;
+  border-radius: 16px;
+  flex-shrink: 0;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+
+.logo:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.logo svg {
+  width: 30px;
+  height: 30px;
+}
+#menuButton,
+#closeDialog {
+  border: 0;
+  background: #eef4f1;
+  border-radius: 10px;
+  padding: 6px 15px;
+  font-size: 24px;
+  color: var(--dark);
+}
+
+nav {
+  padding-bottom: 15px;
+}
+
+nav a {
+  display: inline-block;
+  margin-left: 24px;
+  color: var(--dark);
+  text-decoration: none;
+}
+
+/* ========================================
+   05. Main Content
+======================================== */
+
+main {
+  padding: 30px 0;
+}
+
+section {
+  margin-bottom: 32px;
+  scroll-margin-top: 100px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 4px 0 18px;
+}
+
+/* ========================================
+   06. Hero Section
+======================================== */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 5vw, 56px);
+  background: linear-gradient(120deg, #073e32, #105b46);
+  border-radius: 26px;
+  color: white;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.hero small {
+  color: #b5f1cf;
+}
+
+.hero p {
+  color: #d5e9df;
+}
+
+.hero svg {
+  width: 32%;
+  max-width: 260px;
+}
+
+/* ========================================
+   07. Login Role Cards
+======================================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 12px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: #182d25;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.role:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #073e3212;
+  border-color: var(--accent);
+}
+
+.role strong {
+  font-size: 19px;
+}
+
+.role small {
+  color: var(--muted);
+}
+
+/* ========================================
+   08. Role Color Themes
+======================================== */
+
+/* Parent Panel */
+
+.parent {
+  --accent: #3474b9;
+  --tint: #eaf2fc;
+}
+
+/* Student Panel */
+
+.student {
+  --accent: #087f5b;
+  --tint: #e5f5ec;
+}
+
+/* Teacher Panel */
+
+.teacher {
+  --accent: #7656b5;
+  --tint: #f1ecfc;
+}
+
+/* ========================================
+   09. Card Icons & Actions
+======================================== */
+
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 14px;
+  font-size: 30px;
+}
+
+.action {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ========================================
+   10. News & Announcements
+======================================== */
+
+.news {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.news-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.news-title svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.notice {
+  position: relative;
+  padding: 14px 18px 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.notice::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 42px;
+  background: var(--green);
+  border-radius: 10px;
+}
+
+.notice:last-child {
+  border: 0;
+}
+
+.notice small {
+  display: block;
+  color: var(--muted);
+}
+
+/* قرار دادن جداکننده سبز بین لینک‌ها */
+#menu a:not(:last-child)::after {
+  content: "|";
+  color: #16a34a; /* رنگ سبز (قابل تغییر به هر کد رنگی که دوست دارید) */
+  margin: 0 12px; /* فاصله از چپ و راست */
+  font-weight: bold;
+  pointer-events: none; /* برای اینکه روی خود خط کلیک نشود */
+}
+
+/* ========================================
+   11. Footer
+======================================== */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+/* ========================================
+   12. Login Dialog
+======================================== */
+
+dialog {
+  width: min(420px, 92%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: #182d25;
+}
+
+dialog::backdrop {
+  background: #073e3288;
+  backdrop-filter: blur(4px);
+}
+
+#closeDialog {
+  float: left;
+}
+
+/* ========================================
+   13. Form Elements
+======================================== */
+
+label {
+  display: block;
+  margin: 14px 0;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd9d1;
+  border-radius: 10px;
+  background: #f7f9f8;
+}
+
+.submit {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+}
+
+#message {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ========================================
+   14. Responsive Design
+======================================== */
+
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero svg {
+    width: 55%;
+    align-self: center;
+  }
+
+  .role {
+    padding: 20px;
+  }
+}
+
+/* ========================================
+   15. Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
