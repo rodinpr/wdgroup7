@@ -302,61 +302,31 @@ const schedule = [
 ];
 
 const attendance = [
-    {
-        studentId: 1001,
-        date: '1405/09/07',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1001,
-        date: '1405/09/08',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1001,
-        date: '1405/09/09',
-        status: 'غایب'
-    },
-    {
-        studentId: 1002,
-        date: '1405/09/07',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1002,
-        date: '1405/09/08',
-        status: 'تأخیر'
-    },
-    {
-        studentId: 1003,
-        date: '1405/09/07',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1003,
-        date: '1405/09/08',
-        status: 'غایب'
-    },
-    {
-        studentId: 1004,
-        date: '1405/09/07',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1004,
-        date: '1405/09/08',
-        status: 'حاضر'
-    },
-    {
-        studentId: 1005,
-        date: '1405/09/07',
-        status: 'تأخیر'
-    },
-    {
-        studentId: 1005,
-        date: '1405/09/08',
-        status: 'حاضر'
-    }
+    { studentId: 1001, date: '1405/09/01', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/02', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/03', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/04', status: 'غایب' },
+    { studentId: 1001, date: '1405/09/07', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/08', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/09', status: 'تأخیر' },
+    { studentId: 1001, date: '1405/09/10', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/11', status: 'تشکیل نشده' },
+    { studentId: 1001, date: '1405/09/14', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/15', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/16', status: 'حاضر' },
+    { studentId: 1001, date: '1405/09/17', status: 'حاضر' },
+
+    { studentId: 1002, date: '1405/09/07', status: 'حاضر' },
+    { studentId: 1002, date: '1405/09/08', status: 'تأخیر' },
+
+    { studentId: 1003, date: '1405/09/07', status: 'حاضر' },
+    { studentId: 1003, date: '1405/09/08', status: 'غایب' },
+
+    { studentId: 1004, date: '1405/09/07', status: 'حاضر' },
+    { studentId: 1004, date: '1405/09/08', status: 'حاضر' },
+
+    { studentId: 1005, date: '1405/09/07', status: 'تأخیر' },
+    { studentId: 1005, date: '1405/09/08', status: 'حاضر' }
 ];
 
 const homework = [
