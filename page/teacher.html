@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل اساتید | مدرسه من</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body data-role="teacher">
+
+    <header class="header">
+        <div class="brand">
+            <h1>سامانه مدیریت مدرسه</h1>
+            <span>پنل اختصاصی اساتید</span>
+        </div>
+
+        <button id="logoutButton" class="logout">
+            خروج از حساب
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2 id="welcomeTitle">استاد گرامی، خوش آمدید</h2>
+            <p>نوع کاربر: استاد</p>
+            <p id="teacherName"></p>
+            <p id="teacherSubject"></p>
+        </section>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <span>تعداد دانش‌آموزان</span>
+                <strong id="totalStudents">0</strong>
+            </article>
+
+            <article class="stat-card purple">
+                <span>کلاس‌های تحت تدریس</span>
+                <strong id="totalClasses">0</strong>
+            </article>
+
+            <article class="stat-card green">
+                <span>جلسات برنامه هفتگی</span>
+                <strong id="totalTeachingSessions">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>تعداد نمرات ثبت شده</span>
+                <strong id="totalGrades">0</strong>
+            </article>
+
+            <article class="stat-card orange">
+                <span>تکالیف انجام نشده</span>
+                <strong id="pendingHomework">0</strong>
+            </article>
+
+            <article class="stat-card green">
+                <span>میانگین نمرات دانش‌آموزان</span>
+                <strong id="averageGrade">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <h2>لیست دانش‌آموزان</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>شناسه</th>
+                            <th>نام و نام خانوادگی</th>
+                            <th>پایه</th>
+                            <th>رشته</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>ثبت نمره دانش‌آموز</h2>
+
+            <form id="gradeForm" class="homework-info">
+
+                <p>انتخاب دانش‌آموز</p>
+                <select id="gradeStudent" required></select>
+
+                <p>نمره از ۲۰</p>
+                <input id="gradeScore" type="number"
+                    min="0" max="20" step="0.25" required>
+
+                <p>نوبت تحصیلی</p>
+                <select id="gradeSemester">
+                    <option value="1">نوبت اول</option>
+                    <option value="2">نوبت دوم</option>
+                </select>
+
+                <br><br>
+
+                <button class="action-button" type="submit">
+                    ثبت نمره
+                </button>
+
+                <p id="gradeMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>نمرات ثبت شده</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>دانش‌آموز</th>
+                            <th>درس</th>
+                            <th>نمره</th>
+                            <th>نوبت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherGradesList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>ثبت حضور و غیاب</h2>
+
+            <form id="attendanceForm" class="homework-info">
+
+                <p>انتخاب دانش‌آموز</p>
+                <select id="attendanceStudent" required></select>
+
+                <p>تاریخ شمسی</p>
+                <input id="attendanceDate" type="text"
+                    placeholder="1405/09/20" required>
+
+                <p>وضعیت حضور</p>
+                <select id="attendanceStatus">
+                    <option value="حاضر">حاضر</option>
+                    <option value="غایب">غایب</option>
+                    <option value="تأخیر">تأخیر</option>
+                    <option value="تشکیل نشده">تشکیل نشده</option>
+                </select>
+
+                <br><br>
+
+                <button class="action-button" type="submit">
+                    ثبت حضور و غیاب
+                </button>
+
+                <p id="attendanceMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>تعریف تکلیف جدید</h2>
+
+            <form id="homeworkForm" class="homework-info">
+
+                <p>انتخاب کلاس</p>
+                <select id="homeworkClass" required></select>
+
+                <p>عنوان تکلیف</p>
+                <input id="homeworkTitle" type="text" required>
+
+                <p>توضیحات تکلیف</p>
+                <textarea id="homeworkDescription"
+                    rows="4" required></textarea>
+
+                <p>مهلت تحویل</p>
+                <input id="homeworkDeadline" type="text"
+                    placeholder="1405/09/25" required>
+
+                <br><br>
+
+                <button class="action-button" type="submit">
+                    ثبت تکلیف
+                </button>
+
+                <p id="homeworkMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>وضعیت تکالیف دانش‌آموزان</h2>
+
+            <div class="homework-summary">
+                <div class="progress-circle" id="homeworkCircle">
+                    <strong id="homeworkPercent">0%</strong>
+                </div>
+
+                <div class="homework-info">
+                    <p>کل تکالیف: <strong id="totalHomework">0</strong></p>
+                    <p>انجام شده: <strong id="completedHomework">0</strong></p>
+                </div>
+            </div>
+
+            <div id="homeworkList"></div>
+        </section>
+
+        <section class="panel">
+            <h2>برنامه تدریس هفتگی</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>روز</th>
+                            <th>کلاس</th>
+                            <th>درس</th>
+                            <th>ساعت شروع</th>
+                            <th>ساعت پایان</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>اطلاعیه‌های مدرسه</h2>
+            <div id="announcementsList"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        سامانه مدیریت مدرسه | گروه ۷
+    </footer>
+
+    <script src="../data/data.js"></script>
+    <script src="../js/dashboard.js?v=3"></script>
+
+</body>
+</html>
