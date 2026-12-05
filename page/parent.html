@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل اولیا | مدرسه من</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body data-role="parent">
+
+    <header class="header">
+        <div class="brand">
+            <h1>سامانه مدیریت مدرسه</h1>
+            <span>پنل اختصاصی اولیا</span>
+        </div>
+
+        <button id="logoutButton" class="logout">
+            خروج از حساب
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2 id="welcomeTitle">خوش آمدید</h2>
+            <p>نوع کاربر: اولیا</p>
+            <p id="parentName"></p>
+            <p id="studentName"></p>
+            <p id="studentGrade"></p>
+        </section>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <span>تعداد جلسات فرزند</span>
+                <strong id="totalSessions">0</strong>
+            </article>
+
+            <article class="stat-card green">
+                <span>تعداد حضور</span>
+                <strong id="presentCount">0</strong>
+            </article>
+
+            <article class="stat-card red">
+                <span>تعداد غیبت</span>
+                <strong id="absentCount">0</strong>
+            </article>
+
+            <article class="stat-card orange">
+                <span>تعداد تأخیر</span>
+                <strong id="lateCount">0</strong>
+            </article>
+
+            <article class="stat-card orange">
+                <span>جلسات تشکیل نشده</span>
+                <strong id="cancelledCount">0</strong>
+            </article>
+
+            <article class="stat-card purple">
+                <span>میانگین نمرات فرزند</span>
+                <strong id="averageGrade">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <h2>وضعیت انجام تکالیف فرزند</h2>
+
+            <div class="homework-summary">
+                <div class="progress-circle" id="homeworkCircle">
+                    <strong id="homeworkPercent">0%</strong>
+                </div>
+
+                <div class="homework-info">
+                    <p>کل تکالیف: <strong id="totalHomework">0</strong></p>
+                    <p>انجام شده: <strong id="completedHomework">0</strong></p>
+                    <p>انجام نشده: <strong id="pendingHomework">0</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>کارنامه تحصیلی فرزند</h2>
+            <div id="gradesList"></div>
+        </section>
+
+        <section class="panel">
+            <h2>برنامه هفتگی فرزند</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>روز</th>
+                            <th>درس</th>
+                            <th>استاد</th>
+                            <th>ساعت شروع</th>
+                            <th>ساعت پایان</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>گزارش تکالیف فرزند</h2>
+            <div id="homeworkList"></div>
+        </section>
+
+        <section class="panel">
+            <h2>گزارش حضور و غیاب فرزند</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>تاریخ</th>
+                            <th>وضعیت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>اطلاعیه‌های مدرسه</h2>
+            <div id="announcementsList"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        سامانه مدیریت مدرسه | گروه ۷
+    </footer>
+
+    <script src="../data/data.js"></script>
+    <script src="../js/dashboard.js?v=3"></script>
+
+</body>
+</html>
