@@ -35,9 +35,9 @@ const roleMap = {
 };
 
 const dashboardPages = {
-    student: 'pages/student.html',
-    parent: 'pages/parent.html',
-    teacher: 'pages/teacher.html'
+    student: 'page/student.html',
+    parent: 'page/parent.html',
+    teacher: 'page/teacher.html'
 };
 
 const roleNames = {
