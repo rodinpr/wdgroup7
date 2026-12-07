@@ -56,8 +56,7 @@ document.querySelectorAll('[data-role]').forEach(button => {
 
         form.reset();
 
-        message.textContent =
-            'ورود آزمایشی؛ اطلاعات واقعی وارد نکنید.';
+       message.textContent = '';
 
         roleTitle.textContent =
             'ورود ' + roleNames[selectedRole];
