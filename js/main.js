@@ -56,7 +56,7 @@ document.querySelectorAll('[data-role]').forEach(button => {
 
         form.reset();
 
-       message.textContent = '';
+       message.textContent = 'نام کاربری همان کد ملی دانش آموز میباشد!';
 
         roleTitle.textContent =
             'ورود ' + roleNames[selectedRole];
